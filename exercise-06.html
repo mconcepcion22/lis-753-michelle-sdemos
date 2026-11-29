@@ -1,74 +1,77 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-    <meta charset="utf-8" />
-    <title>My test page</title>
-    <link href="style.css" rel="stylesheet"/>
+  <meta charset="utf-8" />
+  <title>Library Events</title>
+  <link href="main.css" rel="stylesheet" />
 </head>
 <body>
-    <h1>Library Events</h1>
+  <nav>
+    <a href="index.html">Home</a>
+  </nav>
 
-<table>
-    <caption> Upcoming Programs!</caption>
+  <h1>Library Events</h1>
+  <table>
+    <caption>Upcoming Programs!</caption>
     <thead>
-        <tr>
-            <td>Program</td>
-            <td>Date</td>
-            <td>Time</td>
-            <td>Location</td>
-
-        </tr>
+      <tr>
+        <td>Program</td>
+        <td>Date</td>
+        <td>Time</td>
+        <td>Location</td>
+      </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>Book club</td>
-            <td>October 8th</td>
-            <td>6:30 pm</td>
-            <td>Room A</td>
-        </tr>
-        <tr>
-            <td>Storytime</td>
-            <td>October 10th</td>
-            <td>10:00 am</td>
-            <td>Room B</td>
-        </tr>
-        <tr>
-            <td>Geneology</td>
-            <td>October 11th</td>
-            <td>12:00pm</td>
-            <td>Room C</td>
-        </tr>
-
+      <tr>
+        <td>Book club</td>
+        <td>October 8th</td>
+        <td>6:30 pm</td>
+        <td>Room A</td>
+      </tr>
+      <tr>
+        <td>Storytime</td>
+        <td>October 10th</td>
+        <td>10:00 am</td>
+        <td>Room B</td>
+      </tr>
+      <tr>
+        <td>Genealogy</td>
+        <td>October 11th</td>
+        <td>12:00pm</td>
+        <td>Room C</td>
+      </tr>
     </tbody>
-</table>
+  </table>
 
-<h2>Register</h2>
-<form> 
+  <h2>Register</h2>
+  <form>
     <div>
-        <label for="name" Your Name></label>
-        <input type="text" name="name" placeholder="Your Name">
-    </div>
-    <div>
-        <label for="email" Your Email></label>
-        <input type="email" name="name" placeholder="Your Email">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name">
     </div>
     <div>
-    <label for="program">Select a program</label>
-    <select id="program" name="program">
-      <option value="book-club">Book Club</option>
-      <option value="story-time">Story Time</option>
-      <option value="genealogy">Genealogy</option>
-    </select>
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="Your Email">
     </div>
+    <div>
+      <label for="program">Select a program</label>
+      <select id="program" name="program">
+        <option value="book-club">Book Club</option>
+        <option value="story-time">Story Time</option>
+        <option value="genealogy">Genealogy</option>
+      </select>
     </div>
-        <input type="radio" id="in-person" value="In Person" name="in-person">
-    <label for="in-person">In Person</label>
-  </div>
-  <div>
-    <input type="radio" id="online" value="Online" name="online">
-    <label for="online">Online</label>
-  </div>
-  <div>
-    <input type="submit" value="Register">
-  </div>
-</form>
+    <div>
+      <input type="radio" id="in-person" value="In Person" name="attendance">
+      <label for="in-person">In Person</label>
+    </div>
+    <div>
+      <input type="radio" id="online" value="Online" name="attendance">
+      <label for="online">Online</label>
+    </div>
+    <div>
+      <input type="submit" value="Register">
+    </div>
+  </form>
+</body>
+</html>

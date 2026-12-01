@@ -2,57 +2,93 @@ body {
   background-color: #ffdae9; /* Light Pink Background */
   color: #ff1493;            /* Hot Pink Text */
   font-family: 'Courier New', Courier, monospace, sans-serif;
-  font-weight: 400
+  padding: 40px;
+  font-weight: 400;
 }
 
 /* Headings */
 h1, h2, h3 {
   color: #ff1493;            /* Hot Pink Headings */
   font-weight: 800;
-font-style: italic;
+  font-style: italic;
 }
 
 .card {
   border-radius: 2px;
 }
-.about-section {
-Background: #ff013477;
-color: whitesmoke; 
-margin: 16px;
-padding: 32px;
-width: 200px
 
+.about-section {
+  background-color: #ff013477;
+  color: whitesmoke;
+  margin: 16px;
+  padding: 32px;
+  width: 200px;
 }
 
 #faqs {
   border: 2px solid greenyellow;
-
 }
 
-  #main-navigation ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap:12px;
+#main-navigation ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 12px;
+  list-style: none;
+  margin: 36px;
+  width: 140px;
+}
 
-    list-style: none;
-    margin: 36px;
-  }
-
-   #main-navigation ul li a  {
-   
-   }
-
- #main-navigation ul li a  {
+#main-navigation ul li a {
   padding: 8px 20px;
-  background-color: #add8e6;
-  color: rgb(245, 108, 167);
-font-weight: bold;
-text-decoration: wavy;
-display: inline-block;
-text-align: center;
+  background-color: #ff0066;
+  color: #63e6ba;
+  font-weight: bold;
+  text-decoration: wavy underline;
+  display: inline-block;
+  text-align: center;
+}
+
+#main-navigation ul li a:hover {
+  background-color: #ff016b77;
+}
+
+/* Tables */
+table {
+  margin-bottom: 36px;
+}
+
+table caption {
+  text-align: left;
+}
+
+/* mobile */
+@media all and (min-width: 375px) {
+}
+
+/* tablet */
+@media all and (min-width: 768px) {
+}
+
+/* desktop */
+@media all and (min-width: 1200px) {
+  .container {
+    margin: 0 auto;
+    background: white;
+    padding: 18px 54px;
+    box-sizing: border-box;
   }
 
-     #main-navigation ul li a:hover {
-background-color: #ff016b77;
-     }
+  main {
+    display: flex;
+    column-gap: 60px;
+  }
+
+  main article {
+    width: calc(100% - 280px - 60px);
+  }
+
+  main article table {
+    width: 100%;
+  }
+}

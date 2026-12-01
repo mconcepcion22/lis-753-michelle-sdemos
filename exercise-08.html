@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library Events</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
       background-color: #ffc0cb;
@@ -17,6 +16,7 @@
       max-width: 900px;
       margin: 0 auto;
       padding: 20px 40px 60px;
+      box-sizing: border-box;
     }
 
     header {
@@ -31,6 +31,7 @@
     .main-nav {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 40px;
     }
@@ -53,10 +54,12 @@
 
     .left-column {
       flex: 2;
+      min-width: 0;
     }
 
     .right-column {
       flex: 1;
+      min-width: 0;
     }
 
     h2 {
@@ -77,6 +80,55 @@
 
     form div {
       margin-bottom: 6px;
+    }
+
+    /* Mobile / iPhone styles */
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px 18px 40px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      .main-nav {
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .main-nav a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+
+      .content-wrapper {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .left-column,
+      .right-column {
+        width: 100%;
+      }
+
+      th, td {
+        padding: 6px 6px 6px 0;
+        font-size: 0.85rem;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+        padding: 8px;
+      }
     }
   </style>
 </head>

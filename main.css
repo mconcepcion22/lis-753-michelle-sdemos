@@ -107,3 +107,39 @@ table caption {
     width: 100%;
   }
 }
+/* Mobile / iPhone Layout */
+@media (max-width: 768px) {
+  
+  /* 1. Force side-by-side columns to stack vertically */
+  main, .container, .row, body > div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* 2. Make all sections fit the full width of the phone */
+  section, aside, article, div, table {
+    width: 100%! important;
+    max-width: 100% ! important;
+    margin-left: 0 ! important;
+    margin-right: 0 ! important;
+    box-sizing: border-box;
+  }
+
+  /* 3. Allow the pink navigation buttons to wrap cleanly */
+  nav ul, nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* 4. Make form boxes full-width so they are easy to tap */
+  input[type="text"],
+  input[type="email"],
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+  }
+}

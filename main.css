@@ -1,3 +1,40 @@
+@media (max-width: 768px) {
+  /* Keep overall page from stretching sideways */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  /* Scale down giant headings */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  /* Shrink oversized nav buttons/cards so they fit cleanly */
+  nav a, nav button, .nav-link {
+    font-size: 1rem;
+    padding: 10px 14px;
+    width: auto;
+    height: auto;
+  }
+
+  /* Make tables fit without blowing past the edge */
+  table {
+    width: 100%;
+    font-size: 0.95rem;
+    table-layout: fixed;
+    word-wrap: break-word;
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+}
 body {
   background-color: #ffdae9; /* Light Pink Background */
   color: #ff1493;            /* Hot Pink Text */

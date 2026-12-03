@@ -201,3 +201,9 @@ form div {
     padding: 8px;
   }
 }
+
+body {
+  background-color: #ffdae9;
+  color: #ff1493;
+  font-family: "Courier New", Courier, monospace;
+}

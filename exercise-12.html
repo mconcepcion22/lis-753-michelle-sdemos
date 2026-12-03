@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library Events</title>
+  <title>Library Events &amp; Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script-ex-12.js" defer></script>
   <style>
     body {
-      background-color: #e4b1e8;
+      background-color: #ffdae9;
+      color: #221f1f;
       margin: 0;
       padding: 0;
     }
 
     .container {
-      background-color: #bef0f0;
+      background-color: #dda0dd;
       max-width: 900px;
       margin: 0 auto;
       padding: 20px 40px 60px;
@@ -24,7 +27,7 @@
     }
 
     h1 {
-      color: #e23c79;
+      color: #4a154b;
       font-style: italic;
     }
 
@@ -37,12 +40,22 @@
     }
 
     .main-nav a {
-      background-color: #eec4f4;
+      background-color: #bd50ce;
       color: #221f1f;
       text-decoration: none;
       padding: 10px 18px;
       font-weight: bold;
       font-size: 0.9rem;
+    }
+
+    #confirmation-message {
+      max-width: 900px;
+      margin: 16px auto;
+      padding: 12px 18px;
+      background-color: #fff0f6;
+      border-left: 4px solid #4a154b;
+      font-weight: bold;
+      box-sizing: border-box;
     }
 
     .content-wrapper {
@@ -74,12 +87,47 @@
     }
 
     th, td {
-      padding: 4px 12px 4px 0;
+      padding: 6px 10px 6px 0;
       font-weight: normal;
+      vertical-align: top;
     }
 
-    form div {
-      margin-bottom: 6px;
+    .about {
+      background-color: #ffdae9;
+      padding: 16px 20px;
+      border-radius: 6px;
+    }
+
+    .detail-line {
+      margin: 6px 0;
+    }
+
+    #register-for-program-btn {
+      margin-top: 12px;
+      padding: 8px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #registration-form label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    #registration-form input[type="text"],
+    #registration-form select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+    }
+
+    #registration-form button[type="submit"] {
+      margin-top: 14px;
+      padding: 8px 16px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     /* Mobile / iPhone styles */
@@ -120,24 +168,18 @@
         padding: 6px 6px 6px 0;
         font-size: 0.85rem;
       }
-
-      input[type="text"],
-      input[type="email"],
-      select {
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 4px;
-        padding: 8px;
-      }
     }
   </style>
 </head>
 <body>
+  <!-- Kept outside of <main> so it doesn't affect the flexbox layout -->
+  <div id="confirmation-message" hidden></div>
 
   <main class="container">
     <header>
       <h1>Library Events</h1>
       <nav class="main-nav">
+        <a href="index.html">Home</a>
         <a href="exercise-01.html">Exercise 01</a>
         <a href="exercise-02.html">Exercise 02</a>
         <a href="exercise-03.html">Exercise 03</a>
@@ -157,76 +199,112 @@
                 <th>Date</th>
                 <th>Time</th>
                 <th>Location</th>
+                <th>Details</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Book Club</td>
-                <td>Oct 8</td>
-                <td>6:30 PM</td>
-                <td>Room A</td>
-              </tr>
               <tr>
                 <td>Story Time</td>
                 <td>Oct. 10</td>
                 <td>10AM</td>
                 <td>Children's Room</td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="Story Time"
+                    data-title="Story Time Details"
+                    data-description="Interactive picture books, songs, and early literacy activities."
+                    data-audience="Toddlers and preschoolers with a caregiver"
+                    data-bring="Curiosity and comfortable clothes for sitting on the rug"
+                  >View details</button>
+                </td>
               </tr>
               <tr>
-                <td>Genealogy Workshop</td>
+                <td>Genealogy</td>
                 <td>Oct. 12</td>
                 <td>2PM</td>
                 <td>Room B</td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="Genealogy"
+                    data-title="Genealogy Details"
+                    data-description="Hands-on guidance for searching census records, city directories, and archives."
+                    data-audience="Beginners and intermediate family researchers"
+                    data-bring="A laptop or notebook and any family names or dates you know"
+                  >View details</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Book Club</td>
+                <td>Oct 8</td>
+                <td>6:30 PM</td>
+                <td>Room A</td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="Book Club"
+                    data-title="Book Club Details"
+                    data-description="An evening discussion of this month's selected fiction title."
+                    data-audience="Adults and young adults (16+)"
+                    data-bring="Your library card and optional reading notes"
+                  >View details</button>
+                </td>
               </tr>
               <tr>
                 <td>Intro to 3D Printing</td>
                 <td>Oct. 15</td>
                 <td>6PM</td>
                 <td>Makerspace</td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="Intro to 3D Printing"
+                    data-title="Intro to 3D Printing Details"
+                    data-description="Learn how slicing software and filament printers turn digital models into physical objects."
+                    data-audience="Teens and adults (no prior experience required)"
+                    data-bring="Your library card (filament and equipment are provided)"
+                  >View details</button>
+                </td>
               </tr>
             </tbody>
           </table>
-        </section>
 
-        <section>
-          <h2>About these programs</h2>
-          <p><strong>content here...</strong></p>
+          <div class="about">
+            <h2>About these programs</h2>
+            <div id="program-details-box">
+              <h3 id="detail-title">Select a program above</h3>
+              <p id="detail-description" class="detail-line">Click "View details" next to any program in the table to see its description, intended audience, and what to bring.</p>
+              <p id="detail-audience" class="detail-line"></p>
+              <p id="detail-bring" class="detail-line"></p>
+              <button type="button" id="register-for-program-btn" hidden>Register for this program</button>
+            </div>
+          </div>
         </section>
       </div>
 
       <aside class="right-column">
         <h2>Register</h2>
-        <form id="registration-form"></form>
-          <div>
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name" id="registration-name" required>
-          </div>
+        <form id="registration-form">
+          <label for="registration-name">Your Name</label>
+          <input type="text" id="registration-name" name="name" required>
 
-          <div>
-            <label for="email">Your email</label>
-            <input type="email" id="email" name="email" placeholder="Your email">
-          </div>
-
-          <div>
-            <label for="program">Select a program</label>
-            <select id="program" id="registration-program" required>
-              <option value="book-club">Book Club</option>
-              <option value="story-time">Story Time</option>
-            </select>
-          </div>
-
-          <div>
-            <input type="radio" id="in-person" name="attendance" value="in-person">
-            <label for="in-person">In Person</label><br>
-            <input type="radio" id="online" name="attendance" value="online">
-            <label for="online">Online</label>
-          </div>
+          <label for="registration-program">Program</label>
+          <select id="registration-program" name="program">
+            <option value="Story Time">Story Time</option>
+            <option value="Genealogy">Genealogy</option>
+            <option value="Book Club">Book Club</option>
+            <option value="Intro to 3D Printing">Intro to 3D Printing</option>
+          </select>
 
           <button type="submit">Register</button>
         </form>
       </aside>
     </div>
   </main>
-
 </body>
 </html>

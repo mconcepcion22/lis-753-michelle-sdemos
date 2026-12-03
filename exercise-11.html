@@ -6,13 +6,13 @@
   <title>Library Events</title>
   <style>
     body {
-      background-color: #e750f1;
+      background-color: #f8b8fc;
       margin: 0;
       padding: 0;
     }
 
     .container {
-      background-color: #22e8e8;
+      background-color: #b57edc;
       max-width: 900px;
       margin: 0 auto;
       padding: 20px 40px 60px;
@@ -138,6 +138,7 @@
     <header>
       <h1>Library Events</h1>
       <nav class="main-nav">
+        <a href="index.html">Home</a>
         <a href="exercise-01.html">Exercise 01</a>
         <a href="exercise-02.html">Exercise 02</a>
         <a href="exercise-03.html">Exercise 03</a>
@@ -153,11 +154,11 @@
           <table>
             <thead>
               <tr>
-                <td>Program</td>
-                <td>Date</td>
-                <td>Time</td>
-                <td>Location</td>
-                <td>Details</td>
+                <th>Program</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Details</th>
               </tr>
             </thead>
             <tbody>
@@ -166,38 +167,51 @@
                 <td>Oct 8</td>
                 <td>6:30 PM</td>
                 <td>Room A</td>
-                <td> <button type="button" class="details-button" data-target="book-club">View Details</button></td>
+                <td><button type="button" class="details-button" data-target="book-club">View Details</button></td>
               </tr>
               <tr>
                 <td>Story Time</td>
                 <td>Oct. 10</td>
                 <td>10AM</td>
                 <td>Children's Room</td>
-                <td> <button type="button" class="details-button" data-target="story-time">View Details</button></td>
-
+                <td><button type="button" class="details-button" data-target="story-time">View Details</button></td>
               </tr>
               <tr>
                 <td>Genealogy Workshop</td>
                 <td>Oct. 12</td>
                 <td>2PM</td>
                 <td>Room B</td>
-                <td> <button type="button" class="details-button" data-target="genealogy-workshop">View Details</button></td>
-
+                <td><button type="button" class="details-button" data-target="genealogy-workshop">View Details</button></td>
               </tr>
               <tr>
                 <td>Intro to 3D Printing</td>
                 <td>Oct. 15</td>
                 <td>6PM</td>
                 <td>Makerspace</td>
-                <td> <button type="button" class="details-button" data-target="intro-to-3D-printing">View Details</button></td>
+                <td><button type="button" class="details-button" data-target="intro-to-3D-printing">View Details</button></td>
               </tr>
             </tbody>
           </table>
-        </section>
 
-        <section>
-          <h2>About these programs</h2>
-          <p><strong>content here...</strong></p>
+          <div class="about">
+            <h2>About these programs</h2>
+            <div id="book-club" class="program-details" hidden>
+              <h3>Book Club Details</h3>
+              <p>Some details about this event...</p>
+            </div>
+            <div id="story-time" class="program-details" hidden>
+              <h3>Story Time Details</h3>
+              <p>Some details about this event...</p>
+            </div>
+            <div id="genealogy-workshop" class="program-details" hidden>
+              <h3>Genealogy Workshop Details</h3>
+              <p>Some details about this event...</p>
+            </div>
+            <div id="intro-to-3D-printing" class="program-details" hidden>
+              <h3>Intro to 3D Printing Details</h3>
+              <p>Some details about this event...</p>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -219,6 +233,8 @@
             <select id="program" name="program">
               <option value="book-club">Book Club</option>
               <option value="story-time">Story Time</option>
+              <option value="genealogy-workshop">Genealogy Workshop</option>
+              <option value="intro-to-3d-printing">Intro to 3D Printing</option>
             </select>
           </div>
 
@@ -234,6 +250,17 @@
       </aside>
     </div>
   </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.details-button');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const targetDiv = document.getElementById(targetId);
+        targetDiv.hidden = !targetDiv.hidden;
+      });
+    });
+  </script>
 
 </body>
 </html>

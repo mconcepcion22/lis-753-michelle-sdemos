@@ -3,37 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <title>This is my page!</title>
+  <!-- Load Bubbly Font (Fredoka) -->
+  <!-- Link external stylesheet -->
   <link rel="stylesheet" href="./main.css">
   <style>
-    header {
-      background-color: #ffffff;
-      border: 2px solid #221f1f;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+    /* Page background and base typography */
+    body {
+      background-color: pink;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
     }
 
+    /* Navigation bar layout (updated in the video) */
+    #main-navigation ul {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+    }
+
+    /* List items (fixed width removed so buttons size to their text) */
+    #main-navigation ul li {
+      display: inline-block;
+    }
+
+    /* Button base styles */
+    #main-navigation ul li a {
+      display: inline-block;
+      background-color: darkred;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 10px 18px;
+    }
+
+    /* Hover state added at the end of the video */
+    #main-navigation ul li a:hover {
+      background-color: red;
+    }
+
+    /* Content section cards visible on the left */
     section {
-      background-color: #ffffff;
-      border: 2px solid #221f1f;
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+      background-color: #111111;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
-    header h1,
     section h2 {
-      background-color: #ffffff;
-      border: 1.5px solid #221f1f;
-      border-radius: 8px;
-      padding: 8px 14px;
+      font-family: Georgia, serif;
+      font-style: italic;
       margin-top: 0;
+    }
+
+    section p {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    section img {
+      max-width: 100%;
+      height: auto;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>This is my page!!</h1>
+    <nav id="main-navigation">
+      <ul>
+        <li><a href="./exercise-01.html">Here's a link!</a></li>
+        <li><a href="https://play.cplegacy.com/">Here's another link!</a></li>
+      </ul>
+    </nav>
   </header>
   <section>
     <h2>This is my second heading!</h2>
@@ -46,7 +94,6 @@
       <li>list item two!</li>
       <li>list item three!</li>
     </ul>
-    <p>this is some text for adding links! <a href="./exercise-01.html">Here's a link!</a>. <a href="https://play.cplegacy.com/">Here's another link!</a></p>
   </section>
 </body>
 </html>

@@ -11,7 +11,7 @@ const registerForProgramBtn = document.querySelector("#register-for-program-btn"
 
 let selectedProgram = "";
 
-// Update program details when clicking "View details"
+// Update details section when a "View details" button is clicked
 detailButtons.forEach(function(button) {
   button.addEventListener("click", function() {
     detailTitle.textContent = button.dataset.title;
@@ -24,7 +24,7 @@ detailButtons.forEach(function(button) {
   });
 });
 
-// Select that program in the registration dropdown when clicking "Register for this program"
+// Select the matching program in the dropdown when "Register for this program" is clicked
 registerForProgramBtn.addEventListener("click", function() {
   if (selectedProgram) {
     programSelect.value = selectedProgram;
@@ -32,14 +32,17 @@ registerForProgramBtn.addEventListener("click", function() {
   }
 });
 
-// Handle form submit and show confirmation message
+// Handle form submission and show confirmation message
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const name = document.querySelector("#registration-name").value;
   const program = programSelect.value;
+  const attendanceInput = document.querySelector('input[name="attendance"]:checked');
+  const attendance = attendanceInput ? attendanceInput.value : "your selected format";
 
-  const message = "Thanks, " + name + ", for registering for " + program + "!";
+  const message =
+    "Thanks, " + name + ", for registering for " + program + " (" + attendance + ")!";
 
   confirmation.textContent = message;
   confirmation.hidden = false;

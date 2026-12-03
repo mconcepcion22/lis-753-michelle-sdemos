@@ -48,16 +48,6 @@
       font-size: 0.9rem;
     }
 
-    #confirmation-message {
-      max-width: 900px;
-      margin: 16px auto;
-      padding: 12px 18px;
-      background-color: #fff0f6;
-      border-left: 4px solid #4a154b;
-      font-weight: bold;
-      box-sizing: border-box;
-    }
-
     .content-wrapper {
       display: flex;
       justify-content: space-between;
@@ -86,7 +76,8 @@
       margin-bottom: 30px;
     }
 
-    th, td {
+    th,
+    td {
       padding: 6px 10px 6px 0;
       font-weight: normal;
       vertical-align: top;
@@ -117,10 +108,32 @@
     }
 
     #registration-form input[type="text"],
+    #registration-form input[type="email"],
     #registration-form select {
       width: 100%;
       box-sizing: border-box;
       padding: 8px;
+    }
+
+    #registration-form fieldset {
+      border: 1px solid #4a154b;
+      border-radius: 4px;
+      margin-top: 12px;
+      padding: 8px 12px;
+    }
+
+    #registration-form legend {
+      font-weight: bold;
+      padding: 0 4px;
+    }
+
+    #registration-form fieldset label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      margin-right: 14px;
+      font-weight: normal;
     }
 
     #registration-form button[type="submit"] {
@@ -164,7 +177,8 @@
         width: 100%;
       }
 
-      th, td {
+      th,
+      td {
         padding: 6px 6px 6px 0;
         font-size: 0.85rem;
       }
@@ -256,7 +270,7 @@
               </tr>
               <tr>
                 <td>Intro to 3D Printing</td>
-                <td>Oct. 15</td>
+                <td>Oct 15</td>
                 <td>6PM</td>
                 <td>Makerspace</td>
                 <td>
@@ -290,16 +304,37 @@
       <aside class="right-column">
         <h2>Register</h2>
         <form id="registration-form">
-          <label for="registration-name">Your Name</label>
-          <input type="text" id="registration-name" name="name" required>
+          <div>
+            <label for="registration-name">Your Name</label>
+            <input type="text" id="registration-name" name="name" placeholder="Your Name" required>
+          </div>
 
-          <label for="registration-program">Program</label>
-          <select id="registration-program" name="program">
-            <option value="Story Time">Story Time</option>
-            <option value="Genealogy">Genealogy</option>
-            <option value="Book Club">Book Club</option>
-            <option value="Intro to 3D Printing">Intro to 3D Printing</option>
-          </select>
+          <div>
+            <label for="registration-email">Email Address</label>
+            <input type="email" id="registration-email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div>
+            <label for="registration-program">Program</label>
+            <select id="registration-program" name="program">
+              <option value="Story Time">Story Time</option>
+              <option value="Genealogy">Genealogy</option>
+              <option value="Book Club">Book Club</option>
+              <option value="Intro to 3D Printing">Intro to 3D Printing</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Attendance Preference</legend>
+            <label>
+              <input type="radio" name="attendance" value="In Person" required>
+              In Person
+            </label>
+            <label>
+              <input type="radio" name="attendance" value="Online">
+              Online
+            </label>
+          </fieldset>
 
           <button type="submit">Register</button>
         </form>

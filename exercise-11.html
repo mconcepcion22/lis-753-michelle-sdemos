@@ -6,13 +6,13 @@
   <title>Library Events</title>
   <style>
     body {
-      background-color: #f8b8fc;
+      background-color: #ffdae9;
       margin: 0;
       padding: 0;
     }
 
     .container {
-      background-color: #b57edc;
+      background-color: #dda0dd;
       max-width: 900px;
       margin: 0 auto;
       padding: 20px 40px 60px;
@@ -24,7 +24,7 @@
     }
 
     h1 {
-      color: #e4b9c9;
+      color: #4a154b;
       font-style: italic;
     }
 
@@ -74,12 +74,30 @@
     }
 
     th, td {
-      padding: 4px 12px 4px 0;
+      padding: 6px 10px 6px 0;
       font-weight: normal;
+      vertical-align: top;
+    }
+
+    .about {
+      background-color: #ffdae9;
+      padding: 16px 20px;
+      border-radius: 6px;
+    }
+
+    .detail-line {
+      margin: 6px 0;
+    }
+
+    #register-for-program-btn {
+      margin-top: 12px;
+      padding: 8px 14px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     form div {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     /* Mobile / iPhone styles */
@@ -167,49 +185,80 @@
                 <td>Oct 8</td>
                 <td>6:30 PM</td>
                 <td>Room A</td>
-                <td><button type="button" class="details-button" data-target="book-club">View Details</button></td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="book-club"
+                    data-title="Book Club Details"
+                    data-description="An evening discussion of this month's selected fiction title."
+                    data-audience="Adults and young adults (16+)"
+                    data-bring="Your library card and optional reading notes"
+                  >View details</button>
+                </td>
               </tr>
               <tr>
                 <td>Story Time</td>
                 <td>Oct. 10</td>
                 <td>10AM</td>
                 <td>Children's Room</td>
-                <td><button type="button" class="details-button" data-target="story-time">View Details</button></td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="story-time"
+                    data-title="Story Time Details"
+                    data-description="Interactive picture books, songs, and early literacy activities."
+                    data-audience="Toddlers and preschoolers with a caregiver"
+                    data-bring="Curiosity and comfortable clothes for sitting on the rug"
+                  >View details</button>
+                </td>
               </tr>
               <tr>
                 <td>Genealogy Workshop</td>
                 <td>Oct. 12</td>
                 <td>2PM</td>
                 <td>Room B</td>
-                <td><button type="button" class="details-button" data-target="genealogy-workshop">View Details</button></td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="genealogy-workshop"
+                    data-title="Genealogy Workshop Details"
+                    data-description="Hands-on guidance for searching census records, city directories, and archives."
+                    data-audience="Beginners and intermediate family researchers"
+                    data-bring="A laptop or notebook and any family names or dates you know"
+                  >View details</button>
+                </td>
               </tr>
               <tr>
                 <td>Intro to 3D Printing</td>
                 <td>Oct. 15</td>
                 <td>6PM</td>
                 <td>Makerspace</td>
-                <td><button type="button" class="details-button" data-target="intro-to-3D-printing">View Details</button></td>
+                <td>
+                  <button
+                    type="button"
+                    class="details-button"
+                    data-program-value="intro-to-3d-printing"
+                    data-title="Intro to 3D Printing Details"
+                    data-description="Learn how slicing software and filament printers turn digital models into physical objects."
+                    data-audience="Teens and adults (no prior experience required)"
+                    data-bring="Your library card (filament and equipment are provided)"
+                  >View details</button>
+                </td>
               </tr>
             </tbody>
           </table>
 
           <div class="about">
             <h2>About these programs</h2>
-            <div id="book-club" class="program-details" hidden>
-              <h3>Book Club Details</h3>
-              <p>Some details about this event...</p>
-            </div>
-            <div id="story-time" class="program-details" hidden>
-              <h3>Story Time Details</h3>
-              <p>Some details about this event...</p>
-            </div>
-            <div id="genealogy-workshop" class="program-details" hidden>
-              <h3>Genealogy Workshop Details</h3>
-              <p>Some details about this event...</p>
-            </div>
-            <div id="intro-to-3D-printing" class="program-details" hidden>
-              <h3>Intro to 3D Printing Details</h3>
-              <p>Some details about this event...</p>
+            <div id="program-details-box">
+              <h3 id="detail-title">Select a program above</h3>
+              <p id="detail-description" class="detail-line">Click "View details" next to any program in the table to see its description, intended audience, and what to bring.</p>
+              <p id="detail-audience" class="detail-line"></p>
+              <p id="detail-bring" class="detail-line"></p>
+              <button type="button" id="register-for-program-btn" hidden>Register for this program</button>
             </div>
           </div>
         </section>
@@ -217,7 +266,7 @@
 
       <aside class="right-column">
         <h2>Register</h2>
-        <form>
+        <form id="registration-form">
           <div>
             <label for="name">Your name</label>
             <input type="text" id="name" name="name" placeholder="Your Name">
@@ -252,13 +301,33 @@
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.details-button');
-    buttons.forEach(button => {
+    const detailButtons = document.querySelectorAll('.details-button');
+    const detailTitle = document.getElementById('detail-title');
+    const detailDescription = document.getElementById('detail-description');
+    const detailAudience = document.getElementById('detail-audience');
+    const detailBring = document.getElementById('detail-bring');
+    const registerBtn = document.getElementById('register-for-program-btn');
+    const programSelect = document.getElementById('program');
+
+    let selectedProgramValue = '';
+
+    detailButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        const targetId = button.getAttribute('data-target');
-        const targetDiv = document.getElementById(targetId);
-        targetDiv.hidden = !targetDiv.hidden;
+        detailTitle.textContent = button.dataset.title;
+        detailDescription.textContent = 'Description: ' + button.dataset.description;
+        detailAudience.textContent = 'Intended audience: ' + button.dataset.audience;
+        detailBring.textContent = 'What to bring: ' + button.dataset.bring;
+
+        selectedProgramValue = button.dataset.programValue;
+        registerBtn.hidden = false;
       });
+    });
+
+    registerBtn.addEventListener('click', () => {
+      if (selectedProgramValue) {
+        programSelect.value = selectedProgramValue;
+        programSelect.focus();
+      }
     });
   </script>
 

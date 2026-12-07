@@ -5,7 +5,6 @@ body {
   padding: 20px;
 }
 
-/* Navigation bar layout (updated in the video) */
 #main-navigation ul {
   display: flex;
   justify-content: center;
@@ -15,12 +14,10 @@ body {
   margin: 24px 0;
 }
 
-/* List items (fixed width removed so buttons size to their text) */
 #main-navigation ul li {
   display: inline-block;
 }
 
-/* Button base styles */
 #main-navigation ul li a {
   display: inline-block;
   background-color: darkred;
@@ -31,12 +28,10 @@ body {
   padding: 10px 18px;
 }
 
-/* Hover state added at the end of the video */
 #main-navigation ul li a:hover {
   background-color: red;
 }
 
-/* Content section cards visible on the left */
 section {
   background-color: #111111;
   color: white;
@@ -57,7 +52,6 @@ section p {
   line-height: 1.4;
 }
 
-/* Keeps images inside the 220px section card */
 section img {
   max-width: 100%;
   height: auto;
